@@ -89,6 +89,19 @@ Additional public repositories were reviewed during the audit but are not featur
 └── README.md
 ```
 
+## GitHub publication
+
+1. Create a new public GitHub repository named `june-wangari-data-science-portfolio` under the `wangarikamau` account. Do not initialize it with a README or .gitignore if this folder already contains them.
+2. From this project folder, run:
+
+```bash
+git remote add origin https://github.com/wangarikamau/june-wangari-data-science-portfolio.git
+git push -u origin main
+```
+
+3. If the remote already exists, use `git remote set-url origin <repository-url>` before pushing.
+4. Do not commit `node_modules/`, `dist/`, `.netlify/` or environment files. They are excluded by `.gitignore`.
+
 ## Local development
 
 Requirements: Node.js 20+ (the build was tested with Node 22) and npm.
