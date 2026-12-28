@@ -122,6 +122,8 @@ Use Git-based continuous deployment:
 
 The site uses a client-side router, so `netlify.toml` includes a catch-all redirect to `/index.html` with status 200.
 
+> After the first deploy, replace the canonical, `og:url` and absolute `og:image` URLs in `index.html` if Netlify assigns a different site name or you attach a custom domain, then push again.
+
 ### Contact form
 
 The contact form is wired to Netlify Forms. `index.html` contains a hidden static `contact` form so Netlify can detect the form at build time; the React form submits the same fields to `/` with `form-name=contact` and a honeypot field. In a local `vite preview`, Netlify Forms is not active, so submitting correctly shows the fallback error message. On the deployed Netlify site, submissions should be accepted and delivered to the form notification/email settings.
