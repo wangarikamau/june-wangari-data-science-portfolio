@@ -177,8 +177,9 @@ export function CertificationsSection() {
             <h2 className="mt-5 section-title">Credentials, kept in context.</h2>
           </div>
           <p className="section-intro">
-            These are the certifications visible in my public professional profile. I have not
-            invented credential URLs or completion dates where those details were not available.
+            These are the certifications identified from my public LinkedIn profile and
+            activity during the audit. I have not invented credential URLs or completion
+            dates where those details were not available.
           </p>
         </div>
 
