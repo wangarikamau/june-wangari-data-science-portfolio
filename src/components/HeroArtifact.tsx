@@ -46,7 +46,7 @@ export function HeroArtifact() {
               <step.icon className="mt-1 h-4 w-4 text-[#9ac7b8]" />
               <div className="min-w-0">
                 <p className="text-sm font-semibold">{step.title}</p>
-                <p className="text-xs leading-5 text-white/50">{step.body}</p>
+                <p className="text-xs leading-5 text-white/70">{step.body}</p>
               </div>
             </div>
           ))}
@@ -57,7 +57,7 @@ export function HeroArtifact() {
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9ac7b8]">
               Example: fraud review
             </p>
-            <span className="text-[10px] text-white/40">Test set</span>
+            <span className="text-[10px] text-white/70">Test set</span>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <div>
@@ -79,7 +79,7 @@ export function HeroArtifact() {
           Metrics are from the fraud-detection repository. No live endpoint is claimed.
         </p>
       </div>
-      <div className="mt-4 flex items-center gap-2 text-xs text-white/40">
+      <div className="mt-4 flex items-center gap-2 text-xs text-white/70">
         <ArrowDown className="h-3.5 w-3.5" />
         Evidence, not decoration
       </div>

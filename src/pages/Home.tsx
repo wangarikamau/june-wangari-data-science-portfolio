@@ -263,7 +263,7 @@ export function Home() {
               <div key={number} className="bg-mossDeep p-5 sm:p-6">
                 <p className="font-serif text-3xl text-[#8fc8b8]">{number}</p>
                 <h3 className="mt-8 text-sm font-semibold text-paper">{title}</h3>
-                <p className="mt-2 text-xs leading-6 text-white/50">{body}</p>
+                <p className="mt-2 text-xs leading-6 text-white/70">{body}</p>
               </div>
             ))}
           </div>

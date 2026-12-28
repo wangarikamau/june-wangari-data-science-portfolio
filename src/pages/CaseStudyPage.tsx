@@ -105,7 +105,7 @@ export function CaseStudyPage() {
             </div>
 
             <div className="hidden w-44 justify-self-end rounded-2xl border border-white/10 bg-white/[0.04] p-4 lg:block">
-              <p className="text-[9px] uppercase tracking-[0.16em] text-white/40">Evidence</p>
+              <p className="text-[9px] uppercase tracking-[0.16em] text-white/70">Evidence</p>
               <p className="mt-3 font-serif text-3xl text-paper">{projects.length}</p>
               <p className="mt-1 text-[11px] leading-5 text-white/45">
                 selected projects, tied to public repositories
@@ -117,11 +117,11 @@ export function CaseStudyPage() {
             <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4">
               {project.metrics.map((metric) => (
                 <div key={metric.label} className="bg-ink p-5">
-                  <dt className="text-[9px] uppercase tracking-[0.14em] text-white/40">
+                  <dt className="text-[9px] uppercase tracking-[0.14em] text-white/70">
                     {metric.label}
                   </dt>
                   <dd className="mt-2 font-serif text-3xl text-paper">{metric.value}</dd>
-                  <dd className="mt-1 text-[10px] leading-5 text-white/40">{metric.note}</dd>
+                  <dd className="mt-1 text-[10px] leading-5 text-white/70">{metric.note}</dd>
                 </div>
               ))}
             </dl>
@@ -131,7 +131,7 @@ export function CaseStudyPage() {
             <div className="aspect-[16/10]">
               <ProjectVisual project={project} variant={project.visual} />
             </div>
-            <figcaption className="flex flex-col gap-1 border-t border-white/10 px-4 py-3 text-[10px] uppercase tracking-[0.14em] text-white/40 sm:flex-row sm:items-center sm:justify-between">
+            <figcaption className="flex flex-col gap-1 border-t border-white/10 px-4 py-3 text-[10px] uppercase tracking-[0.14em] text-white/70 sm:flex-row sm:items-center sm:justify-between">
               <span>Project evidence</span>
               <span>{project.image ? 'Repository artifact / screenshot' : 'Repository-rendered diagram'}</span>
             </figcaption>

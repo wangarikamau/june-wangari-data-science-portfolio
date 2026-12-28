@@ -247,7 +247,7 @@ export function ContactSection() {
                 <span className="flex items-center gap-3">
                   <Mail className="h-5 w-5 text-[#9ac7b8]" />
                   <span>
-                    <span className="block text-[10px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="block text-[10px] uppercase tracking-[0.16em] text-white/70">
                       Email
                     </span>
                     <span className="text-sm font-medium text-paper">
@@ -267,7 +267,7 @@ export function ContactSection() {
                 <span className="flex items-center gap-3">
                   <Linkedin className="h-5 w-5 text-[#9ac7b8]" />
                   <span>
-                    <span className="block text-[10px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="block text-[10px] uppercase tracking-[0.16em] text-white/70">
                       LinkedIn
                     </span>
                     <span className="text-sm font-medium text-paper">
@@ -287,7 +287,7 @@ export function ContactSection() {
                 <span className="flex items-center gap-3">
                   <Github className="h-5 w-5 text-[#9ac7b8]" />
                   <span>
-                    <span className="block text-[10px] uppercase tracking-[0.16em] text-white/40">
+                    <span className="block text-[10px] uppercase tracking-[0.16em] text-white/70">
                       GitHub
                     </span>
                     <span className="text-sm font-medium text-paper">
