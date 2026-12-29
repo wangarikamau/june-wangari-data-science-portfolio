@@ -162,7 +162,7 @@ export function SkillsSection() {
         {groups.map((group) => (
           <div
             key={group.title}
-            className="rounded-3xl border border-line bg-ivory/65 p-6 transition-colors hover:border-moss/30 sm:p-7"
+            className="rounded-3xl border border-line bg-ivory/65 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-moss/30 hover:shadow-lift sm:p-7 motion-reduce:hover:transform-none"
           >
             <div className="flex items-start gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-moss/10 text-moss">
@@ -278,7 +278,7 @@ export function CertificationsSection() {
           {certifications.map((certification) => (
             <article
               key={`${certification.issuer}-${certification.name}`}
-              className="flex flex-col rounded-3xl border border-line bg-paper p-6"
+              className="flex flex-col rounded-3xl border border-line bg-paper p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-moss/50 hover:shadow-lift motion-reduce:hover:transform-none"
             >
               <div className="flex items-start justify-between gap-4">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-moss">

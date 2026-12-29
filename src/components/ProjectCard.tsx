@@ -15,17 +15,19 @@ export function ProjectCard({
 
   return (
     <article
-      className={`card group overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lift ${
+      className={`card group overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-moss/50 hover:shadow-lift focus-within:border-moss/50 motion-reduce:hover:transform-none ${
         compact ? 'md:col-span-2' : ''
       }`}
     >
       <Link
         to={`/projects/${project.slug}`}
-        className="block focus-visible:outline-none"
+        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         aria-label={`Read the ${project.title} case study`}
       >
         <div className="relative aspect-[16/10] overflow-hidden bg-ink">
-          <ProjectVisual project={project} variant={project.visual} />
+          <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transform-none">
+            <ProjectVisual project={project} variant={project.visual} />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
           <div className="absolute left-4 top-4 flex flex-wrap gap-2">
             <span className="rounded-full bg-ivory/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
@@ -37,7 +39,7 @@ export function ProjectCard({
               </span>
             ) : null}
           </div>
-          <span className="absolute bottom-4 right-4 grid h-9 w-9 place-items-center rounded-full bg-paper text-ink transition-transform duration-300 group-hover:rotate-45">
+          <span className="absolute bottom-4 right-4 grid h-9 w-9 place-items-center rounded-full bg-paper text-ink transition-all duration-300 group-hover:rotate-45 group-hover:bg-moss group-hover:text-paper">
             <ArrowUpRight className="h-4 w-4" />
           </span>
           <span className="absolute bottom-4 left-4 rounded-full bg-ink/55 px-3 py-1 text-[10px] font-medium text-white/90 backdrop-blur">
@@ -101,7 +103,7 @@ export function ProjectCard({
       <div className="flex flex-wrap items-center gap-4 px-6 pb-5 sm:px-7">
         <Link
           to={`/projects/${project.slug}`}
-          className="link-arrow group/btn"
+          className="link-arrow group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
         >
           Case study
           <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-1" />

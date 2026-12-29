@@ -154,6 +154,8 @@ To add a project with no case study, provide at least `title`, `shortDescription
 ## Interactive details
 
 - The skills panel turns every skill into a keyboard-accessible toggle and shows a “skill trace” of matching projects. Unknown or conceptual labels return a clear explanation instead of an empty result.
+- The homepage projects section shows three featured projects plus a CTA to the full index; the remaining projects live on `/projects`.
+- Project cards lift, zoom the visual, change the arrow and show focus rings; skill, certification and group cards lift on hover with reduced-motion fallbacks.
 - Certifications are a fixed list of data-science/ML credentials, with credential links where a public URL exists.
 - Project category filtering resets with an accessible status message and remounts the grid so the reveal animation plays for the new set.
 - The case-study table of contents highlights the current section while scrolling, and a fixed scroll-progress bar tracks reading position.
@@ -172,6 +174,7 @@ To add a project with no case study, provide at least `title`, `shortDescription
 - All 14 project routes were opened; each returns an H1 and has no broken images or horizontal overflow at desktop/mobile widths.
 - Category filters return the expected counts (for example, Machine learning 3, Analytics & BI 5, Data engineering 4).
 - The certification list shows 7 data-science/ML credentials; no non-data certifications are included.
+- The homepage projects section shows 3 featured cards and a “See all 14 data science projects” CTA; `/projects` shows all 14 cards.
 - The skill trace returns 10 projects for Python and correctly handles skill labels that are concepts rather than listed technologies.
 - The case-study table of contents highlights the current section after a scroll event; the scroll progress bar tracks document position.
 - The 404 route renders a recovery page.
