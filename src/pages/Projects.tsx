@@ -40,12 +40,11 @@ export function Projects() {
         <div className="container-page py-14 lg:py-20">
           <p className="eyebrow">Project index</p>
           <h1 className="mt-5 max-w-4xl font-serif text-5xl leading-[1] tracking-[-0.045em] text-ink sm:text-6xl lg:text-7xl">
-            Selected work, <span className="text-moss">filtered by what it demonstrates</span>.
+            Selected data science work.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-muted">
-            A category index of projects from machine learning and ML deployment through data
-            science, analytics and data engineering. Some projects sit in more than one category;
-            that reflects the work, not a padding exercise.
+            A data science, analytics and data engineering index. Categories overlap where a
+            project spans modelling, deployment or data quality.
           </p>
         </div>
       </header>
@@ -132,10 +131,8 @@ export function Projects() {
             Audit note
           </p>
           <p className="mt-3 max-w-4xl text-sm leading-7 text-muted">
-            The repository audit includes additional coursework, practice exercises and dashboards
-            that are not prominent enough to feature here. The index is deliberately a selection,
-            not a claim that every repository is equally strong. The fraud project&apos;s current
-            API test/decision-string mismatch is documented in its case study rather than hidden.
+            The fraud project&apos;s current API test/decision-string mismatch is documented in
+            its case study rather than hidden.
           </p>
         </div>
       </section>

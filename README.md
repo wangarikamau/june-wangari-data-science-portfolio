@@ -52,7 +52,7 @@ Additional public repositories were reviewed during the audit but are not featur
 - **No CV file** was supplied in the provided sources. The site therefore does not include a CV download link.
 - **No public demos** are claimed for projects whose repositories document local/containerised or notebook-only workflows.
 - Contact email is the address published on the public portfolio/README; LinkedIn and GitHub are the public profile links.
-- Certifications are drawn from the public LinkedIn profile's Licenses & Certifications section and related achievement posts: MEAL Essentials (DisasterReady, Mar 2026); IT Customer Support Basics, Operating Systems Support, Introduction to Data Science, and Introduction to Cyber Security (Cisco); Introduction to AI and Machine Learning (Google Cloud, Mar 2025); AI Career Essentials (ALX Kenya, Dec 2024); Cisco Data Analytics Essentials (Cisco Networking Academy, Dec 2024); Responsive Web Design (freeCodeCamp, May 2023); Python for Data Science and Machine Learning (Safra Data, date not listed); Introduction to Machine Learning Operations (Microsoft Learn, Nov 2026); and the Pandas course (Kaggle, Jun 2025). Credly/freeCodeCamp links are included where available; other credential URLs and exact dates were not provided, so they are not invented.
+- Certifications are limited to data science and machine-learning training from the public LinkedIn profile: Introduction to Data Science (Cisco, Apr 2025), Introduction to AI and Machine Learning (Google Cloud, Mar 2025), AI Career Essentials (ALX Kenya, Dec 2024), Cisco Data Analytics Essentials (Cisco Networking Academy, Dec 2024), Python for Data Science and Machine Learning (Safra Data, date not listed), Introduction to Machine Learning Operations (Microsoft Learn, Nov 2026), and the Pandas course (Kaggle, Jun 2025). Credly links are included where available; other credential URLs and exact dates were not provided, so they are not invented.
 
 ## Technology
 
@@ -154,7 +154,7 @@ To add a project with no case study, provide at least `title`, `shortDescription
 ## Interactive details
 
 - The skills panel turns every skill into a keyboard-accessible toggle and shows a “skill trace” of matching projects. Unknown or conceptual labels return a clear explanation instead of an empty result.
-- Certifications can be filtered by track (Data & ML, Cloud & IT, Foundations), with a live count and credential links where a public URL exists.
+- Certifications are a fixed list of data-science/ML credentials, with credential links where a public URL exists.
 - Project category filtering resets with an accessible status message and remounts the grid so the reveal animation plays for the new set.
 - The case-study table of contents highlights the current section while scrolling, and a fixed scroll-progress bar tracks reading position.
 
@@ -171,7 +171,7 @@ To add a project with no case study, provide at least `title`, `shortDescription
 - Production build passes TypeScript and Vite.
 - All 14 project routes were opened; each returns an H1 and has no broken images or horizontal overflow at desktop/mobile widths.
 - Category filters return the expected counts (for example, Machine learning 3, Analytics & BI 5, Data engineering 4).
-- The certification filter returns 12 total credentials, 8 in Data & ML, 2 in Cloud & IT and 2 in Foundations.
+- The certification list shows 7 data-science/ML credentials; no non-data certifications are included.
 - The skill trace returns 10 projects for Python and correctly handles skill labels that are concepts rather than listed technologies.
 - The case-study table of contents highlights the current section after a scroll event; the scroll progress bar tracks document position.
 - The 404 route renders a recovery page.
