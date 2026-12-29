@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ScrollProgress } from './components/ScrollProgress';
 import { Home } from './pages/Home';
 import { Projects } from './pages/Projects';
 import { CaseStudyPage } from './pages/CaseStudyPage';
@@ -25,6 +26,7 @@ export default function App() {
         Skip to content
       </a>
       <ScrollToTop />
+      <ScrollProgress />
       <Navbar />
       <main id="main-content">
         <Routes>

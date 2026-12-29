@@ -49,10 +49,10 @@ Additional public repositories were reviewed during the audit but are not featur
 - **British Airways:** reported mean CV ROC-AUC 0.758 ± 0.005 and test ROC-AUC 0.767. The classification report shows minority-class precision 0.32, recall 0.63 and F1 0.42. The README leaves the top-three feature drivers as a placeholder, so the site does not assert a top-three list.
 - **Diabetes:** reported validation accuracy 0.6818 and ROC-AUC 0.6295. The confusion matrix implies a majority-class baseline of about 0.6241, so the model is modestly above a majority-class guess but not a strong production classifier. The site states this plainly.
 - **Sierra Leone and Kenya dashboards:** both are draft Power BI artifacts. The case studies document inconsistencies between narrative text and visible chart/table values rather than silently adopting them.
-- **No CV file** was supplied in the provided sources. The site therefore does not include a CV download link and says so.
+- **No CV file** was supplied in the provided sources. The site therefore does not include a CV download link.
 - **No public demos** are claimed for projects whose repositories document local/containerised or notebook-only workflows.
 - Contact email is the address published on the public portfolio/README; LinkedIn and GitHub are the public profile links.
-- Certifications are limited to those visible in the public LinkedIn activity/profile: Kaggle Data Science, Cisco Introduction to Data Science, and Kaggle Pandas. Credential URLs and exact completion dates were not provided, so they are not invented.
+- Certifications are drawn from the public LinkedIn profile's Licenses & Certifications section and related achievement posts: MEAL Essentials (DisasterReady, Mar 2026); IT Customer Support Basics, Operating Systems Support, Introduction to Data Science, and Introduction to Cyber Security (Cisco); Introduction to AI and Machine Learning (Google Cloud, Mar 2025); AI Career Essentials (ALX Kenya, Dec 2024); Cisco Data Analytics Essentials (Cisco Networking Academy, Dec 2024); Responsive Web Design (freeCodeCamp, May 2023); Python for Data Science and Machine Learning (Safra Data, date not listed); Introduction to Machine Learning Operations (Microsoft Learn, Nov 2026); and the Pandas course (Kaggle, Jun 2025). Credly/freeCodeCamp links are included where available; other credential URLs and exact dates were not provided, so they are not invented.
 
 ## Technology
 
@@ -151,6 +151,13 @@ The contact form is wired to Netlify Forms. `index.html` contains a hidden stati
 
 To add a project with no case study, provide at least `title`, `shortDescription`, `description`, `problem`, `approach`, `categories`, `visual`, `imageAlt`, `technologies`, `status` and `repository`; the `caseStudy` array can be minimal. To add a full case study, include the problem, dataset, preparation, analysis, modelling, evaluation, implementation, deployment and limitations sections.
 
+## Interactive details
+
+- The skills panel turns every skill into a keyboard-accessible toggle and shows a “skill trace” of matching projects. Unknown or conceptual labels return a clear explanation instead of an empty result.
+- Certifications can be filtered by track (Data & ML, Cloud & IT, Foundations), with a live count and credential links where a public URL exists.
+- Project category filtering resets with an accessible status message and remounts the grid so the reveal animation plays for the new set.
+- The case-study table of contents highlights the current section while scrolling, and a fixed scroll-progress bar tracks reading position.
+
 ## Accessibility and performance
 
 - Semantic landmarks, labelled form controls, visible focus states and keyboard-accessible filters/menu.
@@ -164,6 +171,9 @@ To add a project with no case study, provide at least `title`, `shortDescription
 - Production build passes TypeScript and Vite.
 - All 14 project routes were opened; each returns an H1 and has no broken images or horizontal overflow at desktop/mobile widths.
 - Category filters return the expected counts (for example, Machine learning 3, Analytics & BI 5, Data engineering 4).
+- The certification filter returns 12 total credentials, 8 in Data & ML, 2 in Cloud & IT and 2 in Foundations.
+- The skill trace returns 10 projects for Python and correctly handles skill labels that are concepts rather than listed technologies.
+- The case-study table of contents highlights the current section after a scroll event; the scroll progress bar tracks document position.
 - The 404 route renders a recovery page.
 - The contact form validates and shows the local-preview fallback; Netlify Forms delivery must be re-tested on the deployed URL.
 - Local preview images load; broken-asset checks were run after scrolling/loading.

@@ -32,8 +32,8 @@ export function HeroArtifact() {
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9ac7b8]">
             Selected evidence
           </p>
-          <span className="rounded-full border border-white/15 px-2.5 py-1 text-[10px] text-white/55">
-            2025–2026
+          <span className="rounded-full border border-white/15 px-2.5 py-1 text-[10px] text-white/70">
+            14 projects
           </span>
         </div>
 
@@ -61,21 +61,21 @@ export function HeroArtifact() {
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <div>
-              <p className="text-[10px] text-white/45">PR-AUC</p>
+              <p className="text-[10px] text-white/70">PR-AUC</p>
               <p className="font-serif text-2xl">0.9278</p>
             </div>
             <div>
-              <p className="text-[10px] text-white/45">Recall</p>
+              <p className="text-[10px] text-white/70">Recall</p>
               <p className="font-serif text-2xl">0.7564</p>
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-[10px] text-white/45">
+          <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3 text-[10px] text-white/70">
             <span>XGBoost · threshold 0.95</span>
             <span>No public demo</span>
           </div>
         </div>
 
-        <p className="mt-4 text-[10px] leading-5 text-white/35">
+        <p className="mt-4 text-[10px] leading-5 text-white/50">
           Metrics are from the fraud-detection repository. No live endpoint is claimed.
         </p>
       </div>

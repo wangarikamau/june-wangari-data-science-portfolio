@@ -3,7 +3,7 @@ import {
   Github,
   Linkedin,
   Mail,
-  Sparkles,
+  Workflow,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { HeroArtifact } from '../components/HeroArtifact';
@@ -18,6 +18,16 @@ import { usePageMeta } from '../components/usePageMeta';
 import { featuredProjects, projects } from '../data/projects';
 
 const moreWork = projects.filter((project) => !project.featured).slice(0, 6);
+const featuredOrder = [
+  'digital-payment-fraud-detection',
+  'health-data-quality-monitor',
+  'diabetes-prediction',
+  'british-airways-data-science',
+];
+const featured = featuredOrder.flatMap((slug) => {
+  const project = featuredProjects.find((item) => item.slug === slug);
+  return project ? [project] : [];
+});
 
 export function Home() {
   usePageMeta(
@@ -39,7 +49,7 @@ export function Home() {
               </p>
 
               <h1 className="mt-7 max-w-4xl font-serif text-5xl leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[5.4rem]">
-                Machine learning with an{' '}
+                Data science with an{' '}
                 <span className="text-[#a9d2c1]">engineering spine</span>.
               </h1>
 
@@ -86,8 +96,6 @@ export function Home() {
                   <Mail className="h-4 w-4" />
                   Email
                 </a>
-                <span className="hidden h-3 w-px bg-white/20 sm:block" />
-                <span>Based in Kenya</span>
               </div>
             </div>
 
@@ -96,14 +104,14 @@ export function Home() {
 
           <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-4 lg:mt-20">
             {[
-              ['BSc IT', 'Multimedia University of Kenya'],
-              ['June 2025', 'Graduation'],
-              ['2025–2026', 'Selected project work'],
-              ['No public ML demo', 'Evidence-first portfolio'],
+              ['Data science', 'question → data → decision'],
+              ['Data quality', 'validation, completeness, anomalies'],
+              ['Modelling', 'baselines, evaluation, thresholds'],
+              ['Delivery', 'API, UI, packaging, tests'],
             ].map(([value, label]) => (
               <div key={label} className="bg-ink p-4 sm:p-5">
                 <p className="font-serif text-xl text-paper">{value}</p>
-                <p className="mt-1 text-[11px] leading-5 text-white/45">{label}</p>
+                <p className="mt-1 text-[11px] leading-5 text-white/70">{label}</p>
               </div>
             ))}
           </div>
@@ -120,17 +128,19 @@ export function Home() {
               </h2>
               <div className="mt-7 space-y-5 text-base leading-8 text-muted">
                 <p>
-                  I completed a BSc in Information Technology at Multimedia University of Kenya in
-                  June 2025. Since then, my project work has focused on applied data science and
-                  machine learning: predictive modelling, fraud/risk use cases, data-quality
-                  pipelines and the practical side of putting a model behind an interface.
+                  I hold a BSc in Information Technology from Multimedia University of Kenya.
+                  My project work has focused on applied data science and machine learning:
+                  predictive modelling, fraud/risk use cases, data-quality pipelines and the
+                  practical side of putting a model behind an interface.
                 </p>
                 <p>
                   I am especially interested in fraud detection and risk modelling, applied data
                   science, predictive modelling, AI/ML systems, data engineering and deployment,
                   and data quality. I want my work to show more than exploratory analysis and a
                   dashboard: clean data, deliberate features, honest evaluation, reproducible
-                  code and a clear path to deployment.
+                  code and a clear path to deployment. This portfolio is data-science led: data
+                  preparation, validation, feature engineering and evaluation are the core, with
+                  deployment as the next step.
                 </p>
                 <p>
                   My approach is to start with the decision, then the data. What question is being
@@ -146,12 +156,12 @@ export function Home() {
                   <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-moss">
                     Focus / education
                   </p>
-                  <Sparkles className="h-5 w-5 text-moss/50" />
+                  <Workflow className="h-5 w-5 text-moss/50" />
                 </div>
 
                 <div className="mt-6 space-y-5">
                   {[
-                    ['Education', 'BSc Information Technology, Multimedia University of Kenya, June 2025.'],
+                    ['Education', 'BSc Information Technology, Multimedia University of Kenya.'],
                     ['Professional interests', 'Applied data science; ML engineering; predictive modelling; fraud detection and risk modelling; AI/ML systems; data engineering and model deployment; data quality.'],
                     ['How I work', 'Clarify the decision → inspect and validate the data → build a reproducible workflow → evaluate with the right metrics → document limits → package or hand off clearly.'],
                     ['What I am not claiming', 'This portfolio separates repository evidence from assumptions. Where a result is undocumented, a dashboard is a draft, or a demo is local-only, the case study says so.'],
@@ -189,11 +199,12 @@ export function Home() {
             <Reveal>
               <p className="eyebrow">Selected work</p>
               <h2 className="mt-5 section-title">
-                Evidence from real project work, not a generic gallery.
+                Four projects that show the path from raw data to a working system.
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
-                The featured projects prioritise machine learning and end-to-end development.
-                Analytics and monitoring work remains where it demonstrates useful technical skill.
+                The featured work leads with data science: raw data, validation, modelling,
+                evaluation and delivery. Machine learning engineering appears where the work
+                needs a service, an interface or a reproducible deployment path.
               </p>
             </Reveal>
             <Link
@@ -206,7 +217,7 @@ export function Home() {
           </div>
 
           <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {featuredProjects.slice(0, 4).map((project, index) => (
+            {featured.map((project, index) => (
               <Reveal key={project.slug} delay={(index % 2) * 90}>
                 <ProjectCard project={project} />
               </Reveal>

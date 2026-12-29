@@ -89,19 +89,22 @@ export function Projects() {
           </button>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-line bg-paper/65 px-4 py-3 text-sm leading-6 text-muted">
+        <div
+          className="mt-4 rounded-2xl border border-line bg-paper/65 px-4 py-3 text-sm leading-6 text-muted"
+          aria-live="polite"
+        >
           <p className="font-semibold text-ink">
             Showing {filtered.length} of {projects.length} projects
           </p>
           <p className="mt-0.5">
             {active === 'all'
               ? 'The full selected index. Featured projects appear first on the homepage.'
-              : `${categoryLabel(active)} projects only. Use “All work” to return to the full index.`}
+              : `${categoryLabel(active)} projects only. Use “Reset filters” to return to the full index.`}
           </p>
         </div>
 
         {filtered.length > 0 ? (
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <div key={active} className="mt-5 grid gap-5 md:grid-cols-2">
             {filtered.map((project: Project, index) => (
               <Reveal key={project.slug} delay={Math.min(index, 6) * 45}>
                 <ProjectCard project={project} />

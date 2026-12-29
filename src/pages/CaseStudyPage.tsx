@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -6,7 +7,7 @@ import {
   ExternalLink,
   Github,
   MapPin,
-  Sparkles,
+  ListChecks,
 } from 'lucide-react';
 import { CaseStudySection } from '../components/CaseStudySection';
 import { ProjectVisual } from '../components/ProjectVisual';
@@ -18,6 +19,59 @@ import {
   projects,
 } from '../data/projects';
 import { NotFound } from './NotFound';
+
+function CaseStudyToc({ sections }: { sections: { title: string }[] }) {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const ids = sections.map((_, index) => `section-${index}`);
+
+    const update = () => {
+      const marker = 180;
+      let current = 0;
+      ids.forEach((id, index) => {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= marker) {
+          current = index;
+        }
+      });
+      setActive(current);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [sections]);
+
+  return (
+    <nav className="mt-4 space-y-2" aria-label="Case study sections">
+      {sections.map((section, index) => {
+        const isActive = active === index;
+        return (
+          <a
+            key={section.title}
+            href={`#section-${index}`}
+            aria-current={isActive ? 'true' : undefined}
+            className={`block border-b pb-2 text-xs leading-5 transition-colors ${
+              isActive
+                ? 'border-moss/40 font-semibold text-ink'
+                : 'border-line/70 text-muted hover:text-ink'
+            }`}
+          >
+            <span className={`mr-2 text-[9px] ${isActive ? 'text-moss' : 'text-moss/60'}`}>
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            {section.title}
+          </a>
+        );
+      })}
+    </nav>
+  );
+}
 
 export function CaseStudyPage() {
   const { slug } = useParams();
@@ -145,7 +199,7 @@ export function CaseStudyPage() {
             <div className="rounded-3xl border border-line bg-paper p-6 sm:p-8">
               <div className="flex items-start gap-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-moss/10 text-moss">
-                  <Sparkles className="h-5 w-5" />
+                  <ListChecks className="h-5 w-5" />
                 </span>
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-moss">
@@ -222,20 +276,7 @@ export function CaseStudyPage() {
               <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-moss">
                 On this page
               </p>
-              <nav className="mt-4 space-y-2" aria-label="Case study sections">
-                {project.caseStudy.map((section, index) => (
-                  <a
-                    key={section.title}
-                    href={`#section-${index}`}
-                    className="block border-b border-line/70 pb-2 text-xs leading-5 text-muted transition-colors hover:text-ink"
-                  >
-                    <span className="mr-2 text-[9px] text-moss">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    {section.title}
-                  </a>
-                ))}
-              </nav>
+              <CaseStudyToc sections={project.caseStudy} />
             </div>
 
             <div className="mt-4 rounded-3xl border border-line bg-paper p-5">
